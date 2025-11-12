@@ -1,0 +1,8 @@
+
+This function tests the endpoint `/me` to ensure that it returns a failure status code when an invalid access token is passed in. The function takes no inputs and returns nothing. It uses `app.test_client()` to create a test client, which is used to send requests to the application.
+
+The function first starts a Betamax session to record and play back HTTP requests made by the client. This is useful for testing requests that require authentication, as it allows us to replay previously recorded responses without actually making the request.
+
+The function then sets an invalid access token in the test client's session, which will cause the `/me` endpoint to return a failure status code. It then sends a GET request to the `/me` endpoint using the test client, and asserts that the response has a 401 status code.
+
+The function is used in the `test_endpoints.py` file to test the functionality of the `/me` endpoint when an invalid access token is passed in. It is called from other tests in this file to ensure that the endpoint behaves correctly in different scenarios.

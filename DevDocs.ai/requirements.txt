@@ -1,0 +1,12 @@
+# Flask and related packages
+flask
+flask-restful
+flask-cors
+pymongo
+flask-pymongo
+
+# Machine Learning and Data Processing
+numpy
+pandas
+scikit-learn
+joblib

@@ -1,0 +1,11 @@
+
+The `test_history_endpoint_returns_success` function is a test case that is used to verify the success of the `/history` endpoint in the Flask app. The function performs the following steps:
+
+1. It creates an instance of the `app.test_client()` class, which is a test client for the Flask app. This allows us to make requests to the app and test its responses without actually sending any real HTTP requests.
+2. It uses the `session_transaction` method of the `client` object to create a new session and set the `access_token` attribute of the session to the value returned by the `test_auth_token` function. This simulates an authenticated user accessing the `/history` endpoint.
+3. It uses the `Betamax` class from the Betamax library to record and play back HTTP interactions with the app. The `use_cassette` method of the `Betamax` instance is used to create a new cassette for the test case, which will store all the HTTP requests made during the test case.
+4. It makes a GET request to the `/history` endpoint using the `client` object and stores the response in the `response` variable.
+5. It uses the `assertIn` method of the `unittest` module to check if the expected string "history" is present in the response data, which indicates that the history data was returned successfully.
+6. It uses the `assertEquals` method of the `unittest` module to check if the status code of the response is 200, which indicates that the request was successful and the response was returned with a success status code.
+
+The function is used in the `test_endpoints.py` file to test the `/history` endpoint and verify its behavior when a valid key is passed in. The short description of what the function does is "Assert that the history endpoint returns success."

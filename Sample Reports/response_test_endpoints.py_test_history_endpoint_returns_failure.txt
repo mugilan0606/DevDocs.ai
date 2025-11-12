@@ -1,0 +1,12 @@
+
+This function is a unit test for the `/history` endpoint of an application. It uses the `test_client()` and `session_transaction()` methods provided by Flask to create a mock client that can be used to make requests to the application, and to set up a session with a valid access token. The `Betamax()` class is also used to record and play back HTTP interactions with the server, allowing the test to run in isolation and avoid making actual requests to the server.
+
+The function performs several actions:
+
+1. It sets up a mock client using `app.test_client()`. This creates a new client object that can be used to make requests to the application.
+2. It sets up a session with a valid access token using `session_transaction()`. This allows the test to simulate a user who has already been authenticated and authorized to access the `/history` endpoint.
+3. It records HTTP interactions with the server using `Betamax()`. This allows the test to run in isolation and avoid making actual requests to the server, which can be time-consuming and may not always return the same results as a real request.
+4. It makes a GET request to the `/history` endpoint using the mock client.
+5. It verifies that the response status code is 401, indicating that the user is not authorized to access the endpoint. This is done using `self.assertEquals()`.
+
+Overall, this function tests the behavior of the `/history` endpoint when an invalid key is passed in, and verifies that the endpoint returns a 401 status code as expected.

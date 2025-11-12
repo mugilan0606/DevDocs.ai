@@ -1,0 +1,17 @@
+
+This function tests the behavior of the products endpoint when an invalid key is passed in. The function takes no inputs, but it does have some dependencies on other components, such as `app`, `self.session`, and `Betamax`.
+
+Here's a structured output for this function:
+
+* Name: test_products_endpoint_returns_failure
+* Purpose: Assert that the products endpoint returns failure when an invalid key is passed in.
+* Inputs:
+	+ app (flask.app) - The Flask application object.
+	+ self.session (betamax.BetamaxSession) - A Betamax session object for recording and playing back HTTP interactions.
+* Outputs:
+	+ response (requests.Response) - The response object returned by the products endpoint.
+* Dependencies:
+	+ app (flask.app) - The Flask application object is used to create a test client.
+	+ self.session (betamax.BetamaxSession) - The Betamax session object is used to record and play back HTTP interactions.
+* Where it's used: In the `test_endpoints.py` file, this function is called from within a test class to test the behavior of the products endpoint when an invalid key is passed in.
+* What the function does: The function creates a test client using the Flask application object and sets up a Betamax session with the `use_cassette` method. It then passes this test client to the `client.get()` method, which sends a GET request to the products endpoint. Finally, it asserts that the response status code is 401, indicating that the request was invalid and did not succeed.

@@ -1,0 +1,6 @@
+
+This function is a test case for the submit endpoint in an API. It uses Betamax to record and play back HTTP requests, and it tests that the submit endpoint returns no code in the response when an invalid code (i.e., not_a_code) is provided as a query parameter.
+
+The function takes no inputs, but it requires a client object to be used for testing. The test case sets up a Betamax cassette named 'submit_failure' and uses it to record and play back HTTP requests. It then makes a GET request to the submit endpoint with an invalid code parameter (not_a_code) and asserts that the response data contains the string 'None'.
+
+The function is used in the test suite for testing the submit endpoint, and it is defined in a file named test_endpoints.py. The short description of what the function does is to assert that the submit endpoint returns no code in the response when an invalid code is provided as a query parameter.

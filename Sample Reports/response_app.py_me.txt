@@ -1,0 +1,9 @@
+
+* File name: `app.py`
+* Function name: `me()`
+* Inputs it takes: None
+* Outputs returned: A tuple containing two elements:
+	+ The first element is a string indicating whether the operation was successful or not, either "Success" or an error message.
+	+ The second element is the HTTP status code of the response (if the operation was successful), or an integer indicating the reason for failure (if the operation failed).
+* Where it is used: This function is used to retrieve user information from the Uber API, including their name, picture, and email.
+* Short description of what the function does: The `me()` function retrieves user information from the Uber API using the `GET /v1/me` endpoint. It takes no inputs and returns a tuple containing the user information as a JSON object. If the operation is successful, it returns "Success" as the first element of the tuple and the HTTP status code as the second element. If the operation fails, it returns an error message as the first element and an integer indicating the reason for failure as the second element.

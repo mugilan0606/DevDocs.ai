@@ -1,0 +1,19 @@
+
+Function Name: `get_redirect_uri`
+
+Inputs:
+
+* `request`: The HTTP request object, which contains information about the incoming HTTP request.
+
+Outputs:
+
+* A string representing the OAuth redirect URI.
+
+Where it is used:
+
+* In the `app.py` file.
+
+Short description:
+
+* This function returns an OAuth redirect URI based on the incoming HTTP request. If the hostname of the incoming request is `localhost`, the function generates a redirect URI with the protocol `http://` and the port number from the incoming request. Otherwise, it generates a redirect URI with the protocol `https://`.
+* The function uses the `urlparse()` method to parse the URL of the incoming HTTP request and extract the hostname and port number. It then formats the redirect URI using these values and returns it as a string.

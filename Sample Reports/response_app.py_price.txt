@@ -1,0 +1,5 @@
+
+* Inputs: None
+* Outputs: A dictionary containing the time estimates from the given lat/lng
+* Where it is used: In the `app.py` file, in the `price()` function.
+* Short description: This function calls the Uber API's price estimates endpoint and returns the time estimates for a ride from the start location to the end location. It uses the `requests_session` object to make an HTTP GET request to the API endpoint, passing in the necessary parameters as part of the URL query string. If the response status code is not 200, it returns an error message and the status code. Otherwise, it renders a HTML template called 'results.html' with the endpoint set to 'price' and the data returned from the API call.

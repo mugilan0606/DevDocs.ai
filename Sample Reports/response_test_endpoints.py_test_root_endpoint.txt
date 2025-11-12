@@ -1,0 +1,7 @@
+
+File name: test_endpoints.py
+Function: test_root_endpoint
+Inputs it takes: None
+Outputs returned: AssertionError or None
+Where is it used: In the test_endpoints unit test file (test_endpoints.py)
+Short description of what the function does: The function tests that the root endpoint '/' correctly redirects to the login page of Uber ('login.uber.com'). It does this by sending a GET request to the root endpoint and checking if the response data contains the URL for the login page of Uber.

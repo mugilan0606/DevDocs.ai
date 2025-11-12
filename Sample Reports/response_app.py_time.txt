@@ -1,0 +1,8 @@
+
+Output:
+
+* Function name: `time`
+* Inputs it takes: None (as it is a GET request)
+* Outputs returned: JSON data containing the estimated time to pick up a ride in minutes
+* Where it is used: In the app.py file, this function is called when the user selects the "Time" option on the frontend to estimate the time to pick up a ride.
+* Short description of what the function does: This function makes a GET request to the Uber API's estimates/time endpoint and returns the estimated time to pick up a ride in minutes.

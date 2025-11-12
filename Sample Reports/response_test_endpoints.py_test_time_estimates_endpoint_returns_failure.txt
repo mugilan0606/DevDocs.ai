@@ -1,0 +1,10 @@
+
+The function `test_time_estimates_endpoint_returns_failure` in the file `test_endpoints.py` is a unit test for the time estimates endpoint of an API. It takes no inputs and returns nothing, but rather asserts the status code of the response returned by the endpoint.
+
+Here's a breakdown of what the function does:
+
+1. Firstly, it uses the `app.test_client()` method to create a test client for the API. This allows us to make requests to the API without actually sending them over the network.
+2. Next, it creates a Betamax cassette that will record and play back HTTP interactions with the API. This is useful for testing the endpoint in isolation from any external dependencies or side effects.
+3. It then sets up a session transaction using the `with client.session_transaction()` block. This allows us to set the access token for the test client, which will be used to authenticate requests to the API. In this case, it sets the access token to an invalid value, 'NOT_A_CODE'.
+4. It then makes a GET request to the '/time' endpoint using the test client. The `with Betamax(app.requests_session).use_cassette('time_estimates_failure')` block creates a cassette that will record and play back the HTTP interaction with the API.
+5. Finally, it asserts that the response from the endpoint has a status code of 401, which indicates an unauthorized request. This test ensures that the endpoint returns failure when an invalid key is passed in.

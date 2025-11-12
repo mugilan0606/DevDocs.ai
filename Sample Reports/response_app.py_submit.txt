@@ -1,0 +1,24 @@
+
+Here's a structured output for the `submit` function:
+
+* Name: submit
+* Inputs:
+	+ redirect_uri: The redirect URL that will receive the authorization code.
+	+ code: The authorization code obtained from Uber.
+	+ grant_type: The type of grant being requested (in this case, an authorization code).
+* Outputs:
+	+ access_token: The access token obtained for the logged-in user.
+* Where it is used: In the `app.py` file.
+* What it does: The function performs the final step in the three-legged OAuth handshake, where the authorization code is exchanged for an access token. The access token is then stored in the session and rendered in the success page as a JSON object.
+
+The `submit` function takes the following inputs:
+
+* redirect_uri: The redirect URL that will receive the authorization code. This input is obtained from the request object and passed to the function for use in the POST request to obtain the access token.
+* code: The authorization code obtained from Uber. This input is also obtained from the request object and passed to the function for use in the POST request to obtain the access token.
+* grant_type: The type of grant being requested (in this case, an authorization code). This input is a constant string that indicates the type of grant being requested.
+
+The `submit` function returns the following output:
+
+* access_token: The access token obtained for the logged-in user. This output is returned as a JSON object and rendered in the success page.
+
+The `submit` function is used in the `app.py` file, which is where the three-legged OAuth handshake is performed. It is called when the user clicks on the "Submit" button to complete the authorization process.

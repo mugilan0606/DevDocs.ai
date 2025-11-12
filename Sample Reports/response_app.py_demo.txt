@@ -1,0 +1,6 @@
+
+Function Name: demo
+Inputs: None
+Outputs: Render Template 'demo.html' with 'token' as a parameter
+Where it is used: In the app.py file, this function is defined as part of a Flask application. It is used to render the template 'demo.html' and pass in a token to the template.
+Short description of what the function does: This function renders the 'demo.html' template and passes in a token to it, which is then used by the other routes in this example.

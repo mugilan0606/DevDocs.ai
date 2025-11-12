@@ -1,0 +1,10 @@
+
+This function is called `setUp` and it's used to set up the testing environment for a Flask application. It takes no inputs, but returns an instance of the `app` object and a session object.
+
+Here's a breakdown of what each line does:
+
+1. `app.debug = True`: This sets the debug mode of the app to true, which allows you to see more detailed error messages when something goes wrong during testing.
+2. `self.test_app = app.test_client()`: This creates a test client for the app, which is used to make requests to the app and check its responses. The `test_client` object provides a way to simulate HTTP requests in a controlled environment.
+3. `self.session = app.requests_session`: This creates a session object that can be used to make requests to the app. The `requests_session` is a wrapper around the `requests` library, which allows you to make HTTP requests in a more convenient way.
+
+Overall, this function sets up the testing environment by creating a test client and a session object, which are both useful for writing unit tests for the application.

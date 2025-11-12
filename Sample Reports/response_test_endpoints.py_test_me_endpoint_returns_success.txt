@@ -1,0 +1,14 @@
+
+This function is a test case for an endpoint called "me" that returns information about the current user. The function takes no inputs and has two outputs: `picture` and `status_code`.
+
+The function begins by creating a new client using the `app.test_client()` method. This client allows us to simulate requests to the application without actually sending them over the network. We then use the `session_transaction()` method to create a new session, which we will use to store our authentication token.
+
+Next, we set the value of the `access_token` key in our session to the test auth token that we have defined earlier. This token is used to authenticate our requests to the application.
+
+We then use the `Betamax` context manager to record and play back our request to the "me" endpoint. The `Betamax` context manager allows us to record our requests and responses, which we can then use to play them back during testing. We also define a cassette name, which is used to store the recorded interactions with the application.
+
+The `client.get('/me')` line sends a GET request to the "me" endpoint, which returns information about the current user. The response from this request contains a JSON object that includes the user's profile picture and other information about them.
+
+We then use the `self.assertIn()` method to check that the response data contains the key "picture", which indicates that the response is expected to include a profile picture. We also use the `self.assertEquals()` method to check that the status code of the response is 200, which indicates that the request was successful.
+
+Overall, this function tests that when a valid authentication token is passed in, the "me" endpoint returns success and includes the user's profile picture in the response data.

@@ -1,0 +1,12 @@
+
+The function `test_price_estimates_endpoint_returns_failure` is a unit test that verifies the behavior of the price estimates endpoint when an invalid key is passed in. The function takes no inputs and returns no outputs. It uses the `app.test_client()` object to send a GET request to the `/price` endpoint with an invalid access token, which results in a 401 status code being returned.
+
+The function first creates a new test client using the `app.test_client()` method. This is necessary because we want to test the behavior of the price estimates endpoint without actually sending any requests to the server. The `with app.test_client() as client:` block is used to create a new test client and to ensure that it gets closed properly when we are done with it.
+
+Next, the function creates a new Betamax cassette using the `Betamax(app.requests_session).use_cassette()` method. This is necessary because we want to record and play back the HTTP requests made by the test client, so that we can verify the expected behavior of the price estimates endpoint without actually sending any requests to the server. The `with Betamax(app.requests_session).use_cassette('price_estimates_failure'):` block is used to create a new cassette and to ensure that it gets closed properly when we are done with it.
+
+The function then sends a GET request to the `/price` endpoint using the test client, passing in an invalid access token as part of the query parameters. The `response = client.get('/price')` line is used to send the request and to store the response object in the `response` variable.
+
+Finally, the function verifies that the status code returned by the server is 401, which indicates that the access token passed in was invalid. This is done using the `self.assertEquals(response.status_code, 401)` line.
+
+Overall, this test case is used to verify that the price estimates endpoint returns a failure response when an invalid key is passed in, and it provides an example of how to use Betamax to record and play back HTTP requests for testing purposes.

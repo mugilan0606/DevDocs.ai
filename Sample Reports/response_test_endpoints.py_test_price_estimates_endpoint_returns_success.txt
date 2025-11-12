@@ -1,0 +1,13 @@
+
+The `test_price_estimates_endpoint_returns_success` function is a unit test that verifies the successful return of the `/price` endpoint. The function takes no input parameters and returns two outputs:
+
+1. `response`: A response object containing the data returned by the `/price` endpoint.
+2. `status_code`: An integer indicating the status code of the HTTP response (usually 200 for success).
+
+The function first creates a test client using the `app.test_client()` method. It then retrieves an access token from the session and adds it to the request headers using the `session['access_token']` variable.
+
+Next, the function uses the `Betamax` library to record and play back HTTP requests and responses. The `with Betamax(app.requests_session).use_cassette('price_estimates_success'):` statement creates a cassette that can be used to replay HTTP requests and responses during testing.
+
+Finally, the function makes a GET request to the `/price` endpoint using the test client, which returns the response object containing the data returned by the endpoint. The `self.assertIn('prices', response.data)` statement asserts that the response data contains the expected key 'prices'. The `self.assertEquals(response.status_code, 200)` statement asserts that the status code of the HTTP response is 200 (success).
+
+The function is used in a unit test file named `test_endpoints.py` and is intended to verify the successful return of the `/price` endpoint when a valid key is passed in.
